@@ -1,0 +1,18 @@
+# Binaires compilés
+prog/
+
+# CMake
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# CLion
+.idea/
+
+# Fichiers objets
+*.o
+*.a
+*.so
