@@ -2,33 +2,38 @@
  * Chapitre 13 - Fichiers (File I/O)
  * ====================================
  * C permet de lire et écrire des fichiers via des pointeurs de fichier (FILE *).
- *
- * Modes d'ouverture :
- *   "r"  — lecture seule (fichier doit exister)
- *   "w"  — écriture (crée ou écrase)
- *   "a"  — ajout en fin (append)
- *   "r+" — lecture + écriture
- *   "b"  — binaire (ex: "rb", "wb")
- *
- * Fonctions clés :
- *   fopen()  / fclose()
- *   fprintf()/ fscanf()
- *   fgets()  / fputs()
- *   fwrite() / fread()
- *   feof()   / ferror()
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define FICHIER_TXT  "notes.txt"
 #define FICHIER_BIN  "donnees.bin"
 
-typedef struct { char nom[30]; int note; } Eleve;
+typedef struct {
+    char nom[30];
+    int note;
+} Eleve;
 
+/**
+ * @brief Écrit des notes d'élèves dans un fichier texte.
+ */
 void ecrire_notes(void);
+
+/**
+ * @brief Lit et affiche les notes d'élèves depuis un fichier texte.
+ */
 void lire_notes(void);
+
+/**
+ * @brief Écrit des structures Eleve dans un fichier binaire.
+ */
 void ecrire_binaire(void);
+
+/**
+ * @brief Lit des structures Eleve depuis un fichier binaire.
+ */
 void lire_binaire(void);
 
 int main(void) {
@@ -46,7 +51,7 @@ int main(void) {
 void ecrire_notes(void) {
     FILE *f = fopen(FICHIER_TXT, "w");
     if (f == NULL) {
-        perror("Erreur ouverture");
+        perror("Erreur lors de l'ouverture du fichier texte pour écriture");
         return;
     }
 
@@ -56,24 +61,25 @@ void ecrire_notes(void) {
     fprintf(f, "Diana,20\n");
 
     fclose(f);
-    printf("Fichier '%s' écrit.\n", FICHIER_TXT);
+    printf("Fichier '%s' écrit avec succès.\n", FICHIER_TXT);
 }
 
 void lire_notes(void) {
     FILE *f = fopen(FICHIER_TXT, "r");
     if (f == NULL) {
-        perror("Erreur ouverture");
+        perror("Erreur lors de l'ouverture du fichier texte pour lecture");
         return;
     }
 
     char ligne[100];
     printf("Contenu de '%s' :\n", FICHIER_TXT);
     while (fgets(ligne, sizeof(ligne), f) != NULL) {
-        /* Retirer '\n' */
+        /* Retirer le caractère de nouvelle ligne */
         ligne[strcspn(ligne, "\n")] = '\0';
-        /* Parsing simple : nom,note */
+        
         char nom[30];
-        int  note;
+        int note;
+        /* Parsing : nom,note */
         if (sscanf(ligne, "%29[^,],%d", nom, &note) == 2) {
             printf("  %-10s : %d/20\n", nom, note);
         }
@@ -87,10 +93,17 @@ void ecrire_binaire(void) {
     int n = sizeof(eleves) / sizeof(eleves[0]);
 
     FILE *f = fopen(FICHIER_BIN, "wb");
-    if (f == NULL) { perror("fopen"); return; }
+    if (f == NULL) {
+        perror("Erreur lors de l'ouverture du fichier binaire pour écriture");
+        return;
+    }
 
-    fwrite(&n, sizeof(int), 1, f);          /* nombre d'élèves */
-    fwrite(eleves, sizeof(Eleve), n, f);    /* données brutes */
+    if (fwrite(&n, sizeof(int), 1, f) != 1) {
+        perror("Erreur lors de l'écriture du nombre d'éléments");
+    }
+    if (fwrite(eleves, sizeof(Eleve), (size_t)n, f) != (size_t)n) {
+        perror("Erreur lors de l'écriture des données binaires");
+    }
 
     fclose(f);
     printf("Fichier binaire '%s' écrit (%d élèves).\n", FICHIER_BIN, n);
@@ -98,17 +111,34 @@ void ecrire_binaire(void) {
 
 void lire_binaire(void) {
     FILE *f = fopen(FICHIER_BIN, "rb");
-    if (f == NULL) { perror("fopen"); return; }
+    if (f == NULL) {
+        perror("Erreur lors de l'ouverture du fichier binaire pour lecture");
+        return;
+    }
 
     int n;
-    fread(&n, sizeof(int), 1, f);
-
-    Eleve buf[10];
-    fread(buf, sizeof(Eleve), n, f);
-    fclose(f);
-
-    printf("Lu depuis '%s' :\n", FICHIER_BIN);
-    for (int i = 0; i < n; i++) {
-        printf("  %-10s : %d\n", buf[i].nom, buf[i].note);
+    if (fread(&n, sizeof(int), 1, f) != 1) {
+        perror("Erreur lors de la lecture du nombre d'éléments");
+        fclose(f);
+        return;
     }
+
+    Eleve *buf = malloc((size_t)n * sizeof(Eleve));
+    if (buf == NULL) {
+        fprintf(stderr, "Erreur d'allocation mémoire\n");
+        fclose(f);
+        return;
+    }
+
+    if (fread(buf, sizeof(Eleve), (size_t)n, f) != (size_t)n) {
+        perror("Erreur lors de la lecture des données binaires");
+    } else {
+        printf("Lu depuis '%s' :\n", FICHIER_BIN);
+        for (int i = 0; i < n; i++) {
+            printf("  %-10s : %d\n", buf[i].nom, buf[i].note);
+        }
+    }
+
+    free(buf);
+    fclose(f);
 }

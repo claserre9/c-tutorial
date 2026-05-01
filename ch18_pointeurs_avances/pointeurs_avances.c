@@ -1,12 +1,7 @@
 /*
  * Chapitre 18 - Pointeurs avancés
  * ==================================
- * Concepts avancés avec les pointeurs :
- *
- *   Pointeurs de fonctions  — stocker/passer des fonctions comme valeurs
- *   Double pointeurs        — pointeur vers pointeur (tableaux 2D dynamiques)
- *   Pointeurs const         — lecture seule vs pointeur non modifiable
- *   void *                  — pointeur générique (base des algorithmes génériques)
+ * Concepts avancés avec les pointeurs.
  */
 
 #include <stdio.h>
@@ -17,20 +12,68 @@
 
 typedef int (*CompareFn)(const void *, const void *);
 
+/**
+ * @brief Compare deux entiers pour un tri croissant (ascendant).
+ */
 int comparer_int_asc(const void *a, const void *b);
+
+/**
+ * @brief Compare deux entiers pour un tri décroissant (descendant).
+ */
 int comparer_int_desc(const void *a, const void *b);
+
+/**
+ * @brief Trie un tableau d'entiers et l'affiche.
+ * 
+ * @param tab Le tableau à trier.
+ * @param n Le nombre d'éléments.
+ * @param fn La fonction de comparaison à utiliser.
+ * @param label Le libellé à afficher avant le tableau.
+ */
 void trier_et_afficher(int *tab, int n, CompareFn fn, const char *label);
 
 /* Opérations mathématiques stockées dans un tableau de fonctions */
 typedef double (*OpFn)(double, double);
+
+/**
+ * @brief Additionne deux nombres.
+ */
 double add(double a, double b) { return a + b; }
+
+/**
+ * @brief Soustrait b de a.
+ */
 double sub(double a, double b) { return a - b; }
+
+/**
+ * @brief Multiplie deux nombres.
+ */
 double mul(double a, double b) { return a * b; }
+
+/**
+ * @brief Divise a par b. Retourne 0 si b est nul.
+ */
 double division(double a, double b) { return b != 0 ? a / b : 0; }
 
 /* --- Double pointeurs (tableau 2D dynamique) --- */
+
+/**
+ * @brief Alloue dynamiquement une matrice d'entiers de taille lignes x cols.
+ * 
+ * @param lignes Nombre de lignes.
+ * @param cols Nombre de colonnes.
+ * @return Un pointeur vers le tableau de pointeurs (la matrice), ou NULL en cas d'échec.
+ */
 int **creer_matrice(int lignes, int cols);
+
+/**
+ * @brief Affiche le contenu d'une matrice.
+ */
 void afficher_matrice(int **m, int lignes, int cols);
+
+/**
+ * @brief Libère la mémoire allouée pour une matrice.
+ */
 void liberer_matrice(int **m, int lignes);
 
 int main(void) {
@@ -57,12 +100,14 @@ int main(void) {
     /* --- Double pointeur --- */
     printf("\n=== Matrice 3x4 dynamique ===\n");
     int **mat = creer_matrice(3, 4);
-    /* Remplir avec des valeurs */
-    for (int i = 0; i < 3; i++)
-        for (int j = 0; j < 4; j++)
-            mat[i][j] = i * 4 + j + 1;
-    afficher_matrice(mat, 3, 4);
-    liberer_matrice(mat, 3);
+    if (mat) {
+        /* Remplir avec des valeurs */
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 4; j++)
+                mat[i][j] = i * 4 + j + 1;
+        afficher_matrice(mat, 3, 4);
+        liberer_matrice(mat, 3);
+    }
 
     /* --- const et pointeurs --- */
     printf("\n=== Const et pointeurs ===\n");
@@ -73,8 +118,6 @@ int main(void) {
     printf("*ptr_vers_const = %d\n", *ptr_vers_const);
     *ptr_const = 20;  /* ok : la valeur est modifiable via ptr_const */
     printf("val après *ptr_const=20 : %d\n", val);
-    /* *ptr_vers_const = 30;  → ERREUR de compilation */
-    /* ptr_const = &autre;    → ERREUR de compilation */
 
     /* --- void * : pointeur générique --- */
     printf("\n=== void * générique ===\n");
@@ -92,35 +135,59 @@ int main(void) {
 }
 
 int comparer_int_asc(const void *a, const void *b) {
-    return *(const int *)a - *(const int *)b;
+    int val_a = *(const int *)a;
+    int val_b = *(const int *)b;
+    return (val_a > val_b) - (val_a < val_b);
 }
 
 int comparer_int_desc(const void *a, const void *b) {
-    return *(const int *)b - *(const int *)a;
+    int val_a = *(const int *)a;
+    int val_b = *(const int *)b;
+    return (val_a < val_b) - (val_a > val_b);
 }
 
 void trier_et_afficher(int *tab, int n, CompareFn fn, const char *label) {
-    qsort(tab, n, sizeof(int), fn);
+    if (tab == NULL || fn == NULL) return;
+    qsort(tab, (size_t)n, sizeof(int), fn);
     printf("  %-12s: [", label);
-    for (int i = 0; i < n; i++) printf("%d%s", tab[i], i<n-1 ? "," : "");
+    for (int i = 0; i < n; i++) printf("%d%s", tab[i], i < n - 1 ? "," : "");
     printf("]\n");
 }
 
 int **creer_matrice(int lignes, int cols) {
-    int **m = malloc(lignes * sizeof(int *));
-    for (int i = 0; i < lignes; i++)
-        m[i] = calloc(cols, sizeof(int));
+    int **m = malloc((size_t)lignes * sizeof(int *));
+    if (m == NULL) {
+        perror("Erreur d'allocation de la matrice");
+        return NULL;
+    }
+    for (int i = 0; i < lignes; i++) {
+        m[i] = calloc((size_t)cols, sizeof(int));
+        if (m[i] == NULL) {
+            perror("Erreur d'allocation d'une ligne");
+            /* Libérer les lignes déjà allouées */
+            for (int j = 0; j < i; j++) free(m[j]);
+            free(m);
+            return NULL;
+        }
+    }
     return m;
 }
 
 void afficher_matrice(int **m, int lignes, int cols) {
+    if (m == NULL) return;
     for (int i = 0; i < lignes; i++) {
-        for (int j = 0; j < cols; j++) printf("%4d", m[i][j]);
+        if (m[i] == NULL) continue;
+        for (int j = 0; j < cols; j++) {
+            printf("%4d", m[i][j]);
+        }
         printf("\n");
     }
 }
 
 void liberer_matrice(int **m, int lignes) {
-    for (int i = 0; i < lignes; i++) free(m[i]);
+    if (m == NULL) return;
+    for (int i = 0; i < lignes; i++) {
+        free(m[i]);
+    }
     free(m);
 }

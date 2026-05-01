@@ -3,12 +3,6 @@
  * ================================
  * Une liste chaînée est une structure de données composée de noeuds.
  * Chaque noeud contient une valeur et un pointeur vers le noeud suivant.
- *
- *   [données|next] -> [données|next] -> [données|NULL]
- *    tête                                    queue
- *
- * Avantage : insertion/suppression en O(1) en tête.
- * Inconvénient : accès en O(n) (pas d'indexation directe).
  */
 
 #include <stdio.h>
@@ -19,14 +13,65 @@ typedef struct Noeud {
     struct Noeud *suivant;
 } Noeud;
 
-/* Opérations fondamentales */
+/**
+ * @brief Crée un nouveau noeud avec la valeur donnée.
+ * 
+ * @param val La valeur à stocker dans le noeud.
+ * @return Un pointeur vers le nouveau noeud, ou NULL en cas d'échec d'allocation.
+ */
 Noeud *creer_noeud(int val);
+
+/**
+ * @brief Insère un nouveau noeud au début de la liste.
+ * 
+ * @param tete Pointeur vers le pointeur de tête de la liste.
+ * @param val La valeur à insérer.
+ */
 void  inserer_tete(Noeud **tete, int val);
+
+/**
+ * @brief Insère un nouveau noeud à la fin de la liste.
+ * 
+ * @param tete Pointeur vers le pointeur de tête de la liste.
+ * @param val La valeur à insérer.
+ */
 void  inserer_queue(Noeud **tete, int val);
+
+/**
+ * @brief Supprime la première occurrence d'une valeur dans la liste.
+ * 
+ * @param tete Pointeur vers le pointeur de tête de la liste.
+ * @param val La valeur à supprimer.
+ */
 void  supprimer_valeur(Noeud **tete, int val);
+
+/**
+ * @brief Affiche tous les éléments de la liste.
+ * 
+ * @param tete Le pointeur de tête de la liste.
+ */
 void  afficher_liste(const Noeud *tete);
+
+/**
+ * @brief Calcule le nombre d'éléments dans la liste.
+ * 
+ * @param tete Le pointeur de tête de la liste.
+ * @return Le nombre de noeuds.
+ */
 int   longueur(const Noeud *tete);
+
+/**
+ * @brief Libère toute la mémoire allouée pour la liste.
+ * 
+ * @param tete Pointeur vers le pointeur de tête de la liste.
+ */
 void  liberer_liste(Noeud **tete);
+
+/**
+ * @brief Inverse l'ordre des éléments dans la liste.
+ * 
+ * @param tete Pointeur vers le pointeur de tête de la liste.
+ */
 void  inverser_liste(Noeud **tete);
 
 int main(void) {
@@ -60,14 +105,17 @@ int main(void) {
     /* Libération */
     liberer_liste(&liste);
     printf("Après libération    : ");
-    afficher_liste(liste);  /* NULL */
+    afficher_liste(liste);
 
     return 0;
 }
 
 Noeud *creer_noeud(int val) {
     Noeud *n = malloc(sizeof(Noeud));
-    if (n == NULL) { perror("malloc"); exit(1); }
+    if (n == NULL) {
+        perror("Erreur d'allocation pour un nouveau noeud");
+        return NULL;
+    }
     n->valeur  = val;
     n->suivant = NULL;
     return n;
@@ -75,29 +123,40 @@ Noeud *creer_noeud(int val) {
 
 void inserer_tete(Noeud **tete, int val) {
     Noeud *n = creer_noeud(val);
+    if (n == NULL) return;
     n->suivant = *tete;
     *tete = n;
 }
 
 void inserer_queue(Noeud **tete, int val) {
     Noeud *n = creer_noeud(val);
-    if (*tete == NULL) { *tete = n; return; }
+    if (n == NULL) return;
+    if (*tete == NULL) {
+        *tete = n;
+        return;
+    }
     Noeud *courant = *tete;
-    while (courant->suivant != NULL) courant = courant->suivant;
+    while (courant->suivant != NULL) {
+        courant = courant->suivant;
+    }
     courant->suivant = n;
 }
 
 void supprimer_valeur(Noeud **tete, int val) {
-    if (*tete == NULL) return;
+    if (tete == NULL || *tete == NULL) return;
+    
     if ((*tete)->valeur == val) {
         Noeud *tmp = *tete;
         *tete = (*tete)->suivant;
         free(tmp);
         return;
     }
+    
     Noeud *courant = *tete;
-    while (courant->suivant && courant->suivant->valeur != val)
+    while (courant->suivant && courant->suivant->valeur != val) {
         courant = courant->suivant;
+    }
+    
     if (courant->suivant) {
         Noeud *tmp = courant->suivant;
         courant->suivant = tmp->suivant;
@@ -106,22 +165,31 @@ void supprimer_valeur(Noeud **tete, int val) {
 }
 
 void afficher_liste(const Noeud *tete) {
-    if (tete == NULL) { printf("(vide)\n"); return; }
-    while (tete != NULL) {
-        printf("%d", tete->valeur);
-        if (tete->suivant) printf(" -> ");
-        tete = tete->suivant;
+    if (tete == NULL) {
+        printf("(vide)\n");
+        return;
+    }
+    const Noeud *courant = tete;
+    while (courant != NULL) {
+        printf("%d", courant->valeur);
+        if (courant->suivant) printf(" -> ");
+        courant = courant->suivant;
     }
     printf(" -> NULL\n");
 }
 
 int longueur(const Noeud *tete) {
     int n = 0;
-    while (tete != NULL) { n++; tete = tete->suivant; }
+    const Noeud *courant = tete;
+    while (courant != NULL) {
+        n++;
+        courant = courant->suivant;
+    }
     return n;
 }
 
 void liberer_liste(Noeud **tete) {
+    if (tete == NULL) return;
     Noeud *courant = *tete;
     while (courant != NULL) {
         Noeud *suivant = courant->suivant;
@@ -132,6 +200,7 @@ void liberer_liste(Noeud **tete) {
 }
 
 void inverser_liste(Noeud **tete) {
+    if (tete == NULL || *tete == NULL) return;
     Noeud *prev = NULL, *courant = *tete, *suivant = NULL;
     while (courant != NULL) {
         suivant           = courant->suivant;

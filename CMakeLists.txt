@@ -77,3 +77,13 @@ add_executable(ch17_enums_unions      ch17_enums_unions/enums_unions.c)
 
 # Chapitre 18 — Pointeurs avancés
 add_executable(ch18_pointeurs_avances ch18_pointeurs_avances/pointeurs_avances.c)
+
+# Chapitre 19 — Multi-fichiers
+add_executable(ch19_multifichiers     ch19_multifichiers/main.c ch19_multifichiers/math_utils.c)
+
+# ============================================================
+# PROJET FINAL
+# ============================================================
+
+# Projet : Système de Gestion d'Étudiants
+add_executable(final_project          project/main.c)

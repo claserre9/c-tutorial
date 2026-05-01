@@ -1,72 +1,84 @@
-# Tutoriel C — Débutant à Avancé
+# Apprendre le C - Tutoriel Complet
 
-Tutoriel structuré en 18 chapitres pour apprendre le langage C depuis zéro.
+Bienvenue dans ce dépôt d'apprentissage du langage C ! Ce projet est structuré pour vous guider depuis les bases absolues jusqu'aux concepts avancés, avec du code clair, documenté, et des bonnes pratiques modernes.
 
----
+## 🚀 Fonctionnalités et Organisation
 
-## Prérequis
+Le code est divisé en chapitres progressifs, organisés en 3 niveaux :
 
-- GCC ou Clang installé
-- CMake ≥ 3.10 (ou compilation manuelle avec `gcc`)
+### 🟢 Niveau Débutant
+- **ch01** : Introduction (Hello World)
+- **ch02** : Variables et Types de données
+- **ch03** : Constantes
+- **ch04** : Opérateurs
+- **ch05** : Entrées et Sorties (`printf`, `scanf`)
+- **ch06** : Conditions (`if`, `switch`)
+- **ch07** : Boucles (`for`, `while`, `do while`)
 
-### Compilation avec CMake (recommandé pour CLion)
+### 🟡 Niveau Intermédiaire
+- **ch08** : Fonctions et Récursivité
+- **ch09** : Tableaux
+- **ch10** : Chaînes de caractères
+- **ch11** : Pointeurs (Les bases)
+- **ch12** : Structures
+- **ch13** : Fichiers (Lecture et écriture)
+
+### 🔴 Niveau Avancé
+- **ch14** : Allocation dynamique (`malloc`, `free`)
+- **ch15** : Listes chaînées (Structures de données dynamiques)
+- **ch16** : Préprocesseur et Macros
+- **ch17** : Énumérations et Unions
+- **ch18** : Pointeurs avancés (Pointeurs de fonctions, pointeurs sur pointeurs)
+- **ch19** : Compilation séparée et multifichiers (Création de modules `.h` et `.c`)
+- **project** : Projet final de synthèse (Gestionnaire d'étudiants en CLI)
+
+## 🛠 Prérequis
+
+Pour compiler et exécuter ces exemples, vous aurez besoin de :
+- Un compilateur C (GCC, Clang, ou MSVC)
+- [CMake](https://cmake.org/) (version 3.10 ou supérieure)
+- Un outil de build comme `make` ou `ninja`
+
+## ⚙️ Compilation (avec CMake)
+
+Nous utilisons CMake pour générer facilement les exécutables de chaque chapitre.
 
 ```bash
-mkdir build && cd build
+# 1. Cloner le dépôt
+git clone <votre-repo-url>
+cd c-tutorial
+
+# 2. Créer un dossier de build
+mkdir build
+cd build
+
+# 3. Générer les fichiers de compilation avec CMake
 cmake ..
+
+# 4. Compiler tous les chapitres
 make
 ```
 
-Les exécutables sont générés dans `prog/`.
+Les exécutables générés se trouveront dans le dossier `prog/` à la racine de votre projet.
 
-### Compilation manuelle d'un fichier
-
+### Compilation d'un seul chapitre
+Si vous souhaitez ne compiler qu'un seul programme (par exemple le chapitre 15), utilisez :
 ```bash
-gcc -Wall -std=c11 ch01_introduction/hello_world.c -o hello
-./hello
+make ch15_liste_chainee
 ```
 
----
+## 🛡 Bonnes pratiques incluses
+- Le projet compile avec les flags stricts (`-Wall -Wextra -Wpedantic`) pour vous forcer à écrire du code propre.
+- Les fuites de mémoires et erreurs sont gérées de manière robuste (fichiers et allocation dynamique).
+- Le code est documenté au format **Doxygen**.
+- Une intégration continue (GitHub Actions) s'assure que le code compile toujours sans avertissements.
 
-## Structure du tutoriel
+## 🧪 Outils recommandés
 
-### Niveau Débutant
-
-| Chapitre | Répertoire | Sujets |
-|----------|-----------|--------|
-| 01 | `ch01_introduction/` | Hello World, structure d'un programme C |
-| 02 | `ch02_variables_types/` | Variables, types de données, sizeof |
-| 03 | `ch03_constantes/` | `const`, `#define` |
-| 04 | `ch04_operateurs/` | Arithmétiques, logiques, bit à bit |
-| 05 | `ch05_entrees_sorties/` | `printf`, `scanf`, `fgets`, formatage |
-| 06 | `ch06_conditions/` | `if/else`, `switch`, opérateur ternaire |
-| 07 | `ch07_boucles/` | `for`, `while`, `do/while`, `break/continue` |
-
-### Niveau Intermédiaire
-
-| Chapitre | Répertoire | Sujets |
-|----------|-----------|--------|
-| 08 | `ch08_fonctions/` | Fonctions, portée, récursivité |
-| 09 | `ch09_tableaux/` | Tableaux 1D/2D, tri par bulles |
-| 10 | `ch10_chaines/` | `string.h`, `fgets`, `strcmp`, `sprintf` |
-| 11 | `ch11_pointeurs/` | Pointeurs, `&`, `*`, arithmétique de pointeurs |
-| 12 | `ch12_structures/` | `struct`, `typedef`, structures imbriquées |
-| 13 | `ch13_fichiers/` | Lecture/écriture texte et binaire |
-
-### Niveau Avancé
-
-| Chapitre | Répertoire | Sujets |
-|----------|-----------|--------|
-| 14 | `ch14_memoire_dynamique/` | `malloc`, `calloc`, `realloc`, `free` |
-| 15 | `ch15_listes_chainees/` | Liste simplement chaînée, insertion, suppression |
-| 16 | `ch16_preprocesseur/` | Macros, compilation conditionnelle, `__FILE__` |
-| 17 | `ch17_enums_unions/` | `enum`, `union`, type variant tagué |
-| 18 | `ch18_pointeurs_avances/` | Pointeurs de fonctions, double pointeurs, `void *` |
+- **Valgrind** (Linux/Mac) : Très utile pour tester vos programmes et vérifier qu'il n'y a pas de fuites mémoire (particulièrement pour les chapitres 14 et 15).
+  ```bash
+  valgrind --leak-check=full ./prog/ch15_liste_chainee
+  ```
 
 ---
-
-## Ressources complémentaires
-
-- *Le Langage C* — Kernighan & Ritchie (K&R) — référence incontournable
-- [cppreference.com](https://en.cppreference.com/w/c) — documentation complète de la bibliothèque standard
-- `man 3 printf` — pages de manuel (Linux/macOS)
+*Bon apprentissage du C !*
