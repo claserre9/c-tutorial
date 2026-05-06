@@ -1,0 +1,139 @@
+site_name: Tutoriel C
+site_description: Tutoriel C complet — 19 chapitres, 3 niveaux, 3 projets fil rouge
+site_author: Clifford
+site_url: https://claserre9.github.io/c-tutorial/
+repo_name: claserre9/c-tutorial
+repo_url: https://github.com/claserre9/c-tutorial
+copyright: MIT License — Clifford
+
+theme:
+  name: material
+  language: fr
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Mode sombre
+    - scheme: slate
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Mode clair
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - admonition
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+
+plugins:
+  - search:
+      lang: fr
+
+nav:
+  - Accueil: README.md
+
+  - "Niveau 1 — Fondamentaux":
+    - "1. Introduction": cours/01_introduction/README.md
+    - "2. Variables & types": cours/02_variables_types/README.md
+    - "3. Constantes": cours/03_constantes/README.md
+    - "4. Opérateurs": cours/04_operateurs/README.md
+    - "5. Entrées/Sorties": cours/05_entrees_sorties/README.md
+    - "6. Conditions": cours/06_conditions/README.md
+    - "7. Boucles": cours/07_boucles/README.md
+
+  - "Niveau 2 — Intermédiaire":
+    - "8. Fonctions": cours/08_fonctions/README.md
+    - "9. Tableaux": cours/09_tableaux/README.md
+    - "10. Chaînes": cours/10_chaines/README.md
+    - "11. Pointeurs": cours/11_pointeurs/README.md
+    - "12. Structures": cours/12_structures/README.md
+    - "13. Fichiers": cours/13_fichiers/README.md
+
+  - "Niveau 3 — Avancé":
+    - "14. Mémoire dynamique": cours/14_memoire_dynamique/README.md
+    - "15. Listes chaînées": cours/15_listes_chainees/README.md
+    - "16. Préprocesseur": cours/16_preprocesseur/README.md
+    - "17. Énums & Unions": cours/17_enums_unions/README.md
+    - "18. Pointeurs avancés": cours/18_pointeurs_avances/README.md
+    - "19. Multi-fichiers": cours/19_multifichiers/README.md
+
+  - Exercices:
+    - "1. Introduction": exercices/01_introduction/README.md
+    - "2. Variables & types": exercices/02_variables_types/README.md
+    - "3. Constantes": exercices/03_constantes/README.md
+    - "4. Opérateurs": exercices/04_operateurs/README.md
+    - "5. Entrées/Sorties": exercices/05_entrees_sorties/README.md
+    - "6. Conditions": exercices/06_conditions/README.md
+    - "7. Boucles": exercices/07_boucles/README.md
+    - "8. Fonctions": exercices/08_fonctions/README.md
+    - "9. Tableaux": exercices/09_tableaux/README.md
+    - "10. Chaînes": exercices/10_chaines/README.md
+    - "11. Pointeurs": exercices/11_pointeurs/README.md
+    - "12. Structures": exercices/12_structures/README.md
+    - "13. Fichiers": exercices/13_fichiers/README.md
+    - "14. Mémoire dynamique": exercices/14_memoire_dynamique/README.md
+    - "15. Listes chaînées": exercices/15_listes_chainees/README.md
+    - "16. Préprocesseur": exercices/16_preprocesseur/README.md
+    - "17. Énums & Unions": exercices/17_enums_unions/README.md
+    - "18. Pointeurs avancés": exercices/18_pointeurs_avances/README.md
+    - "19. Multi-fichiers": exercices/19_multifichiers/README.md
+
+  - Solutions:
+    - "1. Introduction": solutions/01_introduction/README.md
+    - "2. Variables & types": solutions/02_variables_types/README.md
+    - "3. Constantes": solutions/03_constantes/README.md
+    - "4. Opérateurs": solutions/04_operateurs/README.md
+    - "5. Entrées/Sorties": solutions/05_entrees_sorties/README.md
+    - "6. Conditions": solutions/06_conditions/README.md
+    - "7. Boucles": solutions/07_boucles/README.md
+    - "8. Fonctions": solutions/08_fonctions/README.md
+    - "9. Tableaux": solutions/09_tableaux/README.md
+    - "10. Chaînes": solutions/10_chaines/README.md
+    - "11. Pointeurs": solutions/11_pointeurs/README.md
+    - "12. Structures": solutions/12_structures/README.md
+    - "13. Fichiers": solutions/13_fichiers/README.md
+    - "14. Mémoire dynamique": solutions/14_memoire_dynamique/README.md
+    - "15. Listes chaînées": solutions/15_listes_chainees/README.md
+    - "16. Préprocesseur": solutions/16_preprocesseur/README.md
+    - "17. Énums & Unions": solutions/17_enums_unions/README.md
+    - "18. Pointeurs avancés": solutions/18_pointeurs_avances/README.md
+    - "19. Multi-fichiers": solutions/19_multifichiers/README.md
+
+  - Annexes:
+    - "A. Gestion de la mémoire": annexes/A_memoire.md
+    - "B. Débogage & outils": annexes/B_debogage.md
+    - "C. Compilation & build": annexes/C_compilation.md
+    - "D. Bonnes pratiques": annexes/D_bonnes_pratiques.md
